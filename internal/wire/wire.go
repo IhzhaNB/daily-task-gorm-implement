@@ -29,4 +29,5 @@ func wireTours(router *chi.Mux, repo repository.Repository) {
 	usecaseTour := usecase.NewTourService(repo)
 	adaptorTour := adaptor.NewTourAdaptor(usecaseTour)
 	router.Get("/tours", adaptorTour.GetAllTours)
+	router.Get("/tours/{id}", adaptorTour.GetTourDetail)
 }
